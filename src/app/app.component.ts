@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersService } from './services/users.service';
+import { GenresService } from './services/genres.service';
+import { BrazilianStatesService } from './services/brazilian-states.service';
+import { UsersListResponse } from './types/user-list-response';
+import { GenresListResponse } from './types/genre-list-response';
+import { StatesListResponse } from './types/state-list-response';
 
 @Component({
   selector: 'app-root',
@@ -7,17 +12,36 @@ import { UsersService } from './services/users.service';
   styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {
-  usersList: any = [];
+  usersList: UsersListResponse = [];
+  genresList: GenresListResponse = [];
+  statesList: StatesListResponse = [];
   constructor(
-    private readonly _usersService: UsersService
+    private readonly _usersService: UsersService,
+    private readonly _genresService: GenresService,
+    private readonly _brazilianStatesService: BrazilianStatesService
   ) {}
 
   ngOnInit() {
     this.getUsers();
+    this.getGenres();
+    this.getStates();
   }
-  getUsers() {
+  private getUsers() {
     this._usersService.getUsers().subscribe(usersListResponse => {
       this.usersList = usersListResponse;
     });
+  }
+  private getGenres() {
+    this._genresService.getGenres().subscribe(genresListResponse => {
+      this.genresList = genresListResponse;
+    });
+  }
+
+  private getStates() {
+    this._brazilianStatesService
+      .getStates()
+      .subscribe(statesListResponse => {
+        this.statesList = statesListResponse;
+      });
   }
 }
